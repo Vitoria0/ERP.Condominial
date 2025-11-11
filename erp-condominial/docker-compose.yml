@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: erp_password
+      POSTGRES_DB: erpdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - erpdb-data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend-dotnet
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=erpdb;Username=erp;Password=erp_password
+      - Jwt__Issuer=erp-condominial
+      - Jwt__Audience=erp-condominial
+      - Jwt__Key=super_secret_dev_key_change_me_please
+      - ASPNETCORE_URLS=http://+:4000
+
+  frontend:
+    build: ./frontend-angular
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  erpdb-data:
+
+

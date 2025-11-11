@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/erp-condominial-frontend/server",
+    "types": []
+  },
+  "files": ["server.ts"]
+}
+
+

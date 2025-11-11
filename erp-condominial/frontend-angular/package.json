@@ -1,0 +1,49 @@
+{
+  "name": "erp-condominial-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:ssr": "ng build && ng run erp-condominial-frontend:server",
+    "serve:ssr": "node dist/erp-condominial-frontend/server/main.js",
+    "dev:ssr": "concurrently -k \"ng run erp-condominial-frontend:serve-ssr\"",
+    "test": "jest --passWithNoTests",
+    "e2e": "cypress run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@angular/animations": "^17.3.0",
+    "@angular/common": "^17.3.0",
+    "@angular/compiler": "^17.3.0",
+    "@angular/core": "^17.3.0",
+    "@angular/forms": "^17.3.0",
+    "@angular/platform-browser": "^17.3.0",
+    "@angular/platform-browser-dynamic": "^17.3.0",
+    "@angular/platform-server": "^17.3.0",
+    "@angular/router": "^17.3.0",
+    "@apollo/client": "^3.8.10",
+    "apollo-angular": "^5.0.0",
+    "graphql": "^16.8.1",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.6.2",
+    "zone.js": "~0.14.4",
+    "@angular/material": "^17.3.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^17.3.5",
+    "@angular/cli": "^17.3.5",
+    "@angular/compiler-cli": "^17.3.0",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.30",
+    "cypress": "^13.12.0",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "~5.3.3",
+    "concurrently": "^8.2.2"
+  }
+}
+
+
